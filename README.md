@@ -48,20 +48,21 @@ Replace them before running the program.
 
 ## Install
 
-The plugin expects this layout:
+Install the plugin with `forge`:
 
-```
-~/.config/helix/plugins/ocaml-sync-mli/
-├── main.scm
-├── sync_mli.ml
-└── README.md
+```sh
+forge pkg install --git https://github.com/NicolasChagnet/ocaml-sync-mli.hx.git
 ```
 
 Add the plugin to `init.scm`:
 
 ```scheme
-(require "plugins/ocaml-sync-mli/main.scm")
+(require "ocaml-sync-mli/main.scm")
 ```
+
+For a manual install, clone the repository to
+`~/.config/helix/plugins/ocaml-sync-mli` and use
+`(require "plugins/ocaml-sync-mli/main.scm")` instead.
 
 Restart Helix after changing `init.scm`. A keybinding is optional; add it to an
 existing keymap table:
@@ -109,9 +110,10 @@ Run the helper by hand to see its `OK` or `ERR` output:
 
 ```sh
 ocaml -I +compiler-libs ocamlcommon.cma \
-  ~/.config/helix/plugins/ocaml-sync-mli/sync_mli.ml \
+  ~/.local/share/steel/cogs/ocaml-sync-mli/sync_mli.ml \
   path/to/file.mli path/to/file.ml
 ```
 
-The plugin finds the helper relative to `init.scm`. If you move the plugin, move
-the whole directory or adjust `helper-path` in `main.scm`.
+The plugin looks for the helper in the forge cogs directory first, then in a
+local plugin directory next to `init.scm`. If you move the plugin, adjust
+`helper-path` in `main.scm`.

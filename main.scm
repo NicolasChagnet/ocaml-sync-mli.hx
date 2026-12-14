@@ -65,8 +65,18 @@
         (and doc-id (document-text doc-id)))))
 
 (define (helper-path)
-  (string-append (parent-name (get-init-scm-path))
-                 "/plugins/ocaml-sync-mli/sync_mli.ml"))
+  (define cog-helper
+    (if (steel-home-location)
+        (string-append (steel-home-location)
+                       "/cogs/ocaml-sync-mli/sync_mli.ml")
+        #f))
+  (define local-helper
+    (string-append (parent-name (get-init-scm-path))
+                   "/plugins/ocaml-sync-mli/sync_mli.ml"))
+  (cond
+    [(and cog-helper (path-exists? cog-helper)) cog-helper]
+    [(path-exists? local-helper) local-helper]
+    [else (or cog-helper local-helper)]))
 
 ;; ----------------------------------------------------------------- files -- *)
 
